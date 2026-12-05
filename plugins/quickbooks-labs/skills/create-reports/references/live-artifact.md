@@ -2,7 +2,7 @@
 
 Read before the first report call for a live Artifact, including when the user picks live in a
 later turn, when they ask to make a snapshot live, and when they say a live page is not working.
-A live page reruns its report through the viewer's own QuickBooks Labs connector each time it opens,
+A live page reruns its report through the viewer's own Intuit QuickBooks connector each time it opens,
 and shows only figures the page fetched. To make a snapshot live, build a new live Artifact; do
 not republish the snapshot.
 
@@ -30,7 +30,7 @@ append is this config, and it holds no figures:
 
 ```json
 {
-  "server": "<the QuickBooks Labs connector name the Artifact tool shows>",
+  "server": "<the Intuit QuickBooks connector name the Artifact tool shows>",
   "realm_id": "<realm_id from company_get_context>",
   "company": "<company_name>",
   "title": "<the Artifact title>",
@@ -73,13 +73,13 @@ out" section: put observations from this conversation's run in the chat summary,
 
 | Code | Fix |
 | --- | --- |
-| `mcp_unavailable`, `not_granted`, `capability_disabled`, `capability_removed` | QuickBooks Labs under Settings > Connectors and artifact connectors on in Settings > Capabilities |
-| `server_not_connected`, `needs_reauth` | Add or reconnect QuickBooks Labs under Settings > Connectors, then reload |
-| `selection_required` | More than one QuickBooks Labs connector: choose one in the prompt |
-| `not_in_manifest` | QuickBooks Labs is turned off for this page: allow it, then reload |
+| `mcp_unavailable`, `not_granted`, `capability_disabled`, `capability_removed` | Intuit QuickBooks under Settings > Connectors and artifact connectors on in Settings > Capabilities |
+| `server_not_connected`, `needs_reauth` | Add or reconnect Intuit QuickBooks under Settings > Connectors, then reload |
+| `selection_required` | More than one Intuit QuickBooks connector: choose one in the prompt |
+| `not_in_manifest` | Intuit QuickBooks is turned off for this page: allow it, then reload |
 | `blocked_by_policy`, `approval_required` | The organization's policy blocks the report |
-| `tool_error / delegation`, `tool_error / permission`, `realm_mismatch` | The viewer's QuickBooks Labs connection does not include this company |
-| `tool_error / <other>` | QuickBooks Labs' message and next action, shown on the page |
+| `tool_error / delegation`, `tool_error / permission`, `realm_mismatch` | The viewer's Intuit QuickBooks connection does not include this company |
+| `tool_error / <other>` | Intuit QuickBooks' message and next action, shown on the page |
 | `access_denied / <reason>` | The viewer's QuickBooks role does not allow this report; a QuickBooks admin can change it in Manage users. Rebuilding the page will not help |
 | `config_invalid`, `config_unreadable`, `unexpected_result`, `server_date_missing`, `page_error` | A page bug (below) |
 
@@ -87,8 +87,8 @@ out" section: put observations from this conversation's run in the chat summary,
 
 In the chat summary, say that the Artifact:
 
-- reruns the report whenever it opens, through each viewer's own QuickBooks Labs connector, so a
-  viewer needs QuickBooks Labs connected with access to this company and approves access on first
+- reruns the report whenever it opens, through each viewer's own Intuit QuickBooks connector, so a
+  viewer needs Intuit QuickBooks connected with access to this company and approves access on first
   open;
 - can be shared inside a Team or Enterprise organization; and
 - shows no data to anyone outside the organization, and on Pro and Max to anyone but the owner.

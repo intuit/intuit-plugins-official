@@ -1,8 +1,8 @@
 ---
 name: switch-company
-description: Opens the QuickBooks company picker MCP App. Use only when the user invokes /switch-company or /quickbooks-labs:switch-company.
+description: Opens the QuickBooks company picker MCP App. Use only when the user invokes /switch-company or /intuit-quickbooks:switch-company.
 disable-model-invocation: true
-compatibility: Requires the QuickBooks Labs MCP tools and company_list.
+compatibility: Requires the Intuit QuickBooks MCP tools and company_list.
 ---
 
 # Switch company
@@ -22,6 +22,6 @@ When the company card opens, immediately call `company_wait` with the `picker_re
   the choice is not finished: ask whether to keep that company or which client book to open, then
   call `company_select` again as the result says. Do not continue while `client_step` is present.
 
-Do not call any other QuickBooks Labs tool except `company_select` in that `card_unavailable` fallback.
+Do not call any other Intuit QuickBooks tool except `company_select` in that `card_unavailable` fallback.
 Do not choose a company or write to QuickBooks. The company picker performs the user's explicit
 selection, and `company_select` only records a `realm_id` the user named.

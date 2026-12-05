@@ -1,32 +1,32 @@
-# QuickBooks Labs
+# Intuit QuickBooks
 
 Bookkeeping workflows for small businesses in Claude, powered by QuickBooks Online through the
-hosted QuickBooks Labs connector.
+hosted Intuit QuickBooks connector.
 
 ## What you get
 
 **For a business owner**
 
-A business owner starts with `/quickbooks-labs:onboard` to connect QuickBooks, see which bank and
+A business owner starts with `/intuit-quickbooks:onboard` to connect QuickBooks, see which bank and
 card accounts already feed it, and link another. Onboarding then suggests
 one next step from the state of the books: categorize transactions, reconcile an account, or a
 business health report (Profit & Loss and Balance Sheet). After onboarding, the same jobs run on
 their own:
 
-- `/quickbooks-labs:categorize-transactions` to categorize new transactions.
-- `/quickbooks-labs:reconcile` to match an account to its statement.
-- `/quickbooks-labs:review-bank-feed` to open the bank feed.
-- `/quickbooks-labs:switch-company` to choose a QuickBooks company.
-- `/quickbooks-labs:connect-bank` to see connected banks and cards.
-- `/quickbooks-labs:create-reports` for QuickBooks report Artifacts and charts, either live pages that rerun the report each time they open or snapshots that can refresh on a schedule.
+- `/intuit-quickbooks:categorize-transactions` to categorize new transactions.
+- `/intuit-quickbooks:reconcile` to match an account to its statement.
+- `/intuit-quickbooks:review-bank-feed` to open the bank feed.
+- `/intuit-quickbooks:switch-company` to choose a QuickBooks company.
+- `/intuit-quickbooks:connect-bank` to see connected banks and cards.
+- `/intuit-quickbooks:create-reports` for QuickBooks report Artifacts and charts, either live pages that rerun the report each time they open or snapshots that can refresh on a schedule.
 
 ## Quick start
 
 1. Upgrading from ClaudeBooks? Remove the **ClaudeBooks** plugin in **Cowork → Customize → Plugins**
-   first. QuickBooks Labs installs separately and does not replace it.
-2. Upload the QuickBooks Labs `.plugin` file in **Cowork → Customize → Plugins** and enable **QuickBooks Labs**.
-3. Start a new chat or Cowork task and run `/quickbooks-labs:onboard`. The skills load in a normal chat as well as in Cowork.
-4. Follow the QuickBooks Labs connector's guidance to get started.
+   first. Intuit QuickBooks installs separately and does not replace it.
+2. Upload the Intuit QuickBooks `.plugin` file in **Cowork → Customize → Plugins** and enable **Intuit QuickBooks**.
+3. Start a new chat or Cowork task and run `/intuit-quickbooks:onboard`. The skills load in a normal chat as well as in Cowork.
+4. Follow the Intuit QuickBooks connector's guidance to get started.
 
 See [SETUP.md](SETUP.md) for the full setup walkthrough.
 
@@ -44,11 +44,11 @@ See [SETUP.md](SETUP.md) for the full setup walkthrough.
 | `connect-bank` | Open connected bank and card feeds, with Connect a bank (slash command only) |
 | `reconcile` | Match a bank or credit-card account to its statement, from the statement figures through a finished session |
 | `create-reports` | Build live or snapshot QuickBooks report Artifacts and graphs, with optional scheduled refreshes |
-| `qb-labs-feedback` | Send feedback about the QuickBooks Labs connector to the team that builds it: a problem, a wrong result, a missing capability, or praise |
+| `qb-labs-feedback` | Send feedback about the Intuit QuickBooks connector to the team that builds it: a problem, a wrong result, a missing capability, or praise |
 
 ## Design principles
 
 - **Write only after approval.** Categorization and reconciliation each show
   what will change and wait for explicit confirmation before changing QuickBooks.
 - **Stay grounded in QuickBooks.** Reports and summaries use only values returned by the connector.
-- **Connect QuickBooks.** The plugin declares only the QuickBooks Labs connector.
+- **Connect QuickBooks.** The plugin declares only the Intuit QuickBooks connector.

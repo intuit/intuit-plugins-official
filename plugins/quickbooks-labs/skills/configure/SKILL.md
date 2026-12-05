@@ -1,18 +1,18 @@
 ---
 name: configure
-description: Set up QuickBooks Labs. Runs the plugin's setup skill from its first step - onboard-accountant in the accounting-firm plugin, onboard otherwise (connect QuickBooks, show bank and card balances with a bank connect button, then offer the top next job). Use when the user invokes /configure or on first plugin run.
+description: Set up Intuit QuickBooks. Runs the plugin's setup skill from its first step - onboard-accountant in the accounting-firm plugin, onboard otherwise (connect QuickBooks, show bank and card balances with a bank connect button, then offer the top next job). Use when the user invokes /configure or on first plugin run.
 disable-model-invocation: true
-compatibility: Requires the QuickBooks Labs MCP tools.
+compatibility: Requires the Intuit QuickBooks MCP tools.
 ---
 
-# QuickBooks Labs configure
+# Intuit QuickBooks configure
 
 `/configure` is the plugin's setup, under the name hosts use for a finish-setup entry. Which setup
 depends on the plugin:
 
-- **The accounting-firm plugin**: `/quickbooks-labs:onboard-accountant` is among your skills.
+- **The accounting-firm plugin**: `/intuit-quickbooks:onboard-accountant` is among your skills.
   Load that skill and follow it from its first step, as a first
-  `/quickbooks-labs:onboard-accountant` turn.
+  `/intuit-quickbooks:onboard-accountant` turn.
 - **Otherwise**: load `onboard` and follow it from its first step, as a first `/onboard` turn.
   Another plugin's `onboard-accountant` (one under a different `/<plugin>:` name) does not count.
 

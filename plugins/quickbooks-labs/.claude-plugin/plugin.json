@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
-  "name": "quickbooks-labs",
-  "displayName": "QuickBooks Labs",
+  "name": "intuit-quickbooks",
+  "displayName": "Intuit QuickBooks",
   "description": "QuickBooks bookkeeping for small businesses: bank feeds, reconciliation, and reports.",
   "author": {
     "name": "Intuit"
@@ -12,10 +12,10 @@
   "keywords": [
     "quickbooks",
     "accounting",
-    "quickbooks-labs",
+    "intuit-quickbooks",
     "mcp"
   ],
-  "version": "4.48.4",
+  "version": "4.61.4",
   "privacyPolicyUrl": "https://intuit.com/privacy/statement",
   "supportUrl": "https://quickbooks.intuit.com/learn-support/en-us",
   "documentationUrl": "https://free.app.intuit.com/quickbooks-labs",
