@@ -10,9 +10,9 @@ compatibility: Requires the Intuit QuickBooks MCP tools.
 `/configure` is the plugin's setup, under the name hosts use for a finish-setup entry. Which setup
 depends on the plugin:
 
-- **The accounting-firm plugin**: `/intuit-quickbooks:onboard-accountant` is among your skills.
+- **The accounting-firm plugin**: `/quickbooks:onboard-accountant` is among your skills.
   Load that skill and follow it from its first step, as a first
-  `/intuit-quickbooks:onboard-accountant` turn.
+  `/quickbooks:onboard-accountant` turn.
 - **Otherwise**: load `onboard` and follow it from its first step, as a first `/onboard` turn.
   Another plugin's `onboard-accountant` (one under a different `/<plugin>:` name) does not count.
 

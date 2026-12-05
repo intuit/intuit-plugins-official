@@ -23,15 +23,15 @@ of every skill and tool. Before you install, open **Cowork → Customize → Plu
 
 4. Type `/` and confirm these commands are listed:
 
-   - `/intuit-quickbooks:onboard`
-   - `/intuit-quickbooks:configure`
-      - `/intuit-quickbooks:categorize-transactions`
-   - `/intuit-quickbooks:review-bank-feed`
-   - `/intuit-quickbooks:switch-company`
-   - `/intuit-quickbooks:connect-bank`
-   - `/intuit-quickbooks:reconcile`
-   - `/intuit-quickbooks:create-reports`
-   - `/intuit-quickbooks:qb-labs-feedback`
+   - `/quickbooks:onboard`
+   - `/quickbooks:configure`
+      - `/quickbooks:categorize-transactions`
+   - `/quickbooks:review-bank-feed`
+   - `/quickbooks:switch-company`
+   - `/quickbooks:connect-bank`
+   - `/quickbooks:reconcile`
+   - `/quickbooks:create-reports`
+   - `/quickbooks:qb-labs-feedback`
 
 If they are missing, or `/claudebooks:` skills are still listed, remove the installed Intuit QuickBooks
 plugin and any ClaudeBooks plugin, upload the latest file, restart Claude Desktop, and open another
@@ -63,7 +63,7 @@ Follow the Intuit QuickBooks connector's guidance to get started.
 
 **For a business owner**
 
-Run `/intuit-quickbooks:onboard`. After QuickBooks is connected, it shows a connection status card.
+Run `/quickbooks:onboard`. After QuickBooks is connected, it shows a connection status card.
 The card lists the bank and card accounts that already feed QuickBooks. With none connected,
 that list is omitted and the card explains why to connect a bank. The connect button is Connect Securely. The link itself happens in
 QuickBooks in your browser.
@@ -71,7 +71,7 @@ Onboarding then offers one next step: categorize, reconcile, or a health report.
 
 | Connector | `.mcp.json` server | Required | Used for |
 | --- | --- | --- | --- |
-| QuickBooks | `intuit-quickbooks` | Yes | Company, accounts, transactions, bank feeds, imports, and reports |
+| QuickBooks | `quickbooks` | Yes | Company, accounts, transactions, bank feeds, imports, and reports |
 
 ## Considerations
 
@@ -89,7 +89,7 @@ Claude if you want it available; Intuit QuickBooks skills do not depend on it.
 
 **Live report Artifacts**
 
-`/intuit-quickbooks:create-reports` can build a live Artifact that reruns its report each time someone
+`/quickbooks:create-reports` can build a live Artifact that reruns its report each time someone
 opens it. The published page can call only connectors on the viewer's claude.ai account, not the
 plugin's `.mcp.json` servers, so live reports need:
 

@@ -1,10 +1,10 @@
 {
   "mcpServers": {
-    "intuit-quickbooks": {
+    "quickbooks": {
       "type": "http",
       "url": "https://mcp.quickbooks.intuit.com/mcp/smb",
       "oauth": {
-        "clientId": "ABnusbYfhzzcVQtD9xb72aPFUvbSscE3zPLJv8c6B4JvAMXcbQ"
+        "clientId": "ABD4nY3X7aoG4Urnh5w2GwcC8t9KMJPwozrvdz8uiHjaTb7cqc"
       },
       "description": "Intuit QuickBooks connects Claude to QuickBooks Online to manage the ledger end to end: categorize, match, and post transactions, reconcile accounts, send invoices, record payments, and run accurate reports that surface insights on cash flow and profitability.",
       "headers": {

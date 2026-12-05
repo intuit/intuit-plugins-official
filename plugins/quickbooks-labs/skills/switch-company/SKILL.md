@@ -1,6 +1,6 @@
 ---
 name: switch-company
-description: Opens the QuickBooks company picker MCP App. Use only when the user invokes /switch-company or /intuit-quickbooks:switch-company.
+description: Opens the QuickBooks company picker MCP App. Use only when the user invokes /switch-company or /quickbooks:switch-company.
 disable-model-invocation: true
 compatibility: Requires the Intuit QuickBooks MCP tools and company_list.
 ---

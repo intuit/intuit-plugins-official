@@ -1,6 +1,6 @@
 ---
 name: connect-bank
-description: Opens the Intuit QuickBooks connection status MCP App for the active QuickBooks company, or writes its connected accounts and a connect link in chat where cards don't show. Use only when the user invokes /connect-bank or /intuit-quickbooks:connect-bank.
+description: Opens the Intuit QuickBooks connection status MCP App for the active QuickBooks company, or writes its connected accounts and a connect link in chat where cards don't show. Use only when the user invokes /connect-bank or /quickbooks:connect-bank.
 disable-model-invocation: true
 compatibility: Requires the Intuit QuickBooks MCP tools and company_get_connection_status.
 ---

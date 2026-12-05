@@ -1,5 +1,5 @@
 {
-  "name": "intuit-quickbooks",
+  "name": "quickbooks",
   "version": "4.61.4",
   "description": "QuickBooks bookkeeping for small businesses: bank feeds, reconciliation, and reports.",
   "author": {
@@ -11,7 +11,6 @@
   "keywords": [
     "quickbooks",
     "accounting",
-    "intuit-quickbooks",
     "mcp"
   ],
   "skills": "./skills/",

@@ -7,25 +7,25 @@ hosted Intuit QuickBooks connector.
 
 **For a business owner**
 
-A business owner starts with `/intuit-quickbooks:onboard` to connect QuickBooks, see which bank and
+A business owner starts with `/quickbooks:onboard` to connect QuickBooks, see which bank and
 card accounts already feed it, and link another. Onboarding then suggests
 one next step from the state of the books: categorize transactions, reconcile an account, or a
 business health report (Profit & Loss and Balance Sheet). After onboarding, the same jobs run on
 their own:
 
-- `/intuit-quickbooks:categorize-transactions` to categorize new transactions.
-- `/intuit-quickbooks:reconcile` to match an account to its statement.
-- `/intuit-quickbooks:review-bank-feed` to open the bank feed.
-- `/intuit-quickbooks:switch-company` to choose a QuickBooks company.
-- `/intuit-quickbooks:connect-bank` to see connected banks and cards.
-- `/intuit-quickbooks:create-reports` for QuickBooks report Artifacts and charts, either live pages that rerun the report each time they open or snapshots that can refresh on a schedule.
+- `/quickbooks:categorize-transactions` to categorize new transactions.
+- `/quickbooks:reconcile` to match an account to its statement.
+- `/quickbooks:review-bank-feed` to open the bank feed.
+- `/quickbooks:switch-company` to choose a QuickBooks company.
+- `/quickbooks:connect-bank` to see connected banks and cards.
+- `/quickbooks:create-reports` for QuickBooks report Artifacts and charts, either live pages that rerun the report each time they open or snapshots that can refresh on a schedule.
 
 ## Quick start
 
 1. Upgrading from ClaudeBooks? Remove the **ClaudeBooks** plugin in **Cowork → Customize → Plugins**
    first. Intuit QuickBooks installs separately and does not replace it.
 2. Upload the Intuit QuickBooks `.plugin` file in **Cowork → Customize → Plugins** and enable **Intuit QuickBooks**.
-3. Start a new chat or Cowork task and run `/intuit-quickbooks:onboard`. The skills load in a normal chat as well as in Cowork.
+3. Start a new chat or Cowork task and run `/quickbooks:onboard`. The skills load in a normal chat as well as in Cowork.
 4. Follow the Intuit QuickBooks connector's guidance to get started.
 
 See [SETUP.md](SETUP.md) for the full setup walkthrough.

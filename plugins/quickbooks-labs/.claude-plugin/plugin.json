@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
-  "name": "intuit-quickbooks",
+  "name": "quickbooks",
   "displayName": "Intuit QuickBooks",
   "description": "QuickBooks bookkeeping for small businesses: bank feeds, reconciliation, and reports.",
   "author": {
@@ -12,7 +12,6 @@
   "keywords": [
     "quickbooks",
     "accounting",
-    "intuit-quickbooks",
     "mcp"
   ],
   "version": "4.61.4",
