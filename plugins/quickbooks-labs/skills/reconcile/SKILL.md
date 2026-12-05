@@ -1,7 +1,7 @@
 ---
 name: reconcile
-description: Reconcile a QuickBooks bank or credit-card account to its statement with QuickBooks Labs. Picks the account, takes the statement ending date and balance, begins only after a yes to those figures, opens the worksheet when available or ticks lines in chat when it is not, and finishes or reports the result. Use when the user invokes /reconcile or asks to reconcile a bank or card account against a statement, or when /onboard loads it by name.
-compatibility: Requires the QuickBooks Labs MCP reconciliation tools. The worksheet card is optional and used when reconciliation_review is available and the host shows cards.
+description: Reconcile a QuickBooks bank or credit-card account to its statement with the Intuit QuickBooks connector. Picks the account, takes the statement ending date and balance, begins only after a yes to those figures, opens the worksheet when available or ticks lines in chat when it is not, and finishes or reports the result. Use when the user invokes /reconcile or asks to reconcile a bank or card account against a statement, or when /onboard loads it by name.
+compatibility: Requires the Intuit QuickBooks MCP reconciliation tools. The worksheet card is optional and used when reconciliation_review is available and the host shows cards.
 ---
 
 # Reconcile an account
@@ -17,10 +17,14 @@ write for the session: begin, clear, record a missing statement item, finish, ca
 - Call `reconciliation_begin` only after the user says yes, in a later turn, to a message that lists
   the account, statement ending date, statement ending balance, and any service charge or interest
   earned. The reply that supplies those figures is not that yes.
-- While the worksheet card is open, the card ticks lines, finishes, and cancels. Call
-  `reconciliation_get` to read progress; do not call `reconciliation_set_cleared`,
-  `reconciliation_finish`, or `reconciliation_cancel` from chat. The one exception is lines the
-  worksheet could not load, in section 5.
+- While the worksheet card is open, the card ticks lines, cancels, and posts any adjusting entry.
+  Call `reconciliation_get` to read progress; do not call `reconciliation_set_cleared` or
+  `reconciliation_cancel` from chat, and never pass `adjusting_entry` from chat. The one exception
+  is clearing lines the worksheet could not load, in section 5. At a difference of 0.00 you can
+  finish from chat after the user's yes, as section 6 says.
+- A difference of 0.00 does not mean every statement line is in QuickBooks. When the user shared
+  the statement, name each statement line that has no QuickBooks line before you ask to finish
+  (section 6).
 - When the worksheet is unavailable (section 1), this skill ticks and finishes in chat, with the
   approvals in sections 5 and 6.
 - Call `reconciliation_finish` with `adjusting_entry` only after the user says yes to that
@@ -49,7 +53,7 @@ write for the session: begin, clear, record a missing statement item, finish, ca
 
 ## 1. Check capabilities
 
-If the QuickBooks Labs tools are unavailable or unauthenticated, call `company_get_context` so the host
+If the Intuit QuickBooks tools are unavailable or unauthenticated, call `company_get_context` so the host
 shows its Connect card, and wait for its automatic retry. If no card can appear, point the user to
 the host's Connectors settings and stop.
 
@@ -121,14 +125,15 @@ sign.
 ### Worksheet path
 
 After `reconciliation_review` opens the card, write one sentence and end the turn: tick the lines
-that are on the statement until the difference is 0.00, finish in the card, and reply `done`.
+that are on the statement until the difference is 0.00, then finish in the card or reply `done`.
 Do not list balances, do not offer to tick lines from chat, and do not ask for the statement again.
 
 When the user asks about a line or a remaining difference, call `reconciliation_get` and, when
 needed, `reconciliation_list_lines` with `clear_state: "NotCleared"`. Name a row by its
-`line_number` (the same number on the worksheet). Stay in the card for the writes. Lines matched
-or added from the bank feed can already be Cleared (`linked_to_bank_feed: true`), so the difference
-may already be 0.00; that is expected.
+`line_number` (the same number on the worksheet). Stay in the card for ticks and cancel. Lines
+matched or added from the bank feed can already be Cleared (`linked_to_bank_feed: true`), so the
+difference may already be 0.00 before any statement line is checked. That does not show that every
+statement line is in QuickBooks.
 
 `reconciliation_review` returns at most the newest 200 lines, and the card loads the older ones
 itself. The worksheet context sets `lines_status`. When it is `loading` or `failed`, do not clear
@@ -136,7 +141,8 @@ lines from chat. For `failed`, tell the user to select Refresh on the card. When
 the card stopped past 5,000 lines and will not post an adjustment. Then, when the user asks about
 the missing lines or replies `done` with a difference that is not 0.00, do steps 1 and 2 of the
 chat path for the lines the card does not show, following `next_cursor` of
-`reconciliation_list_lines` until it is null. The user then finishes in the card.
+`reconciliation_list_lines` until it is null. The user then finishes in the card, or at 0.00
+finishes from chat as section 6 says.
 
 When the user wants to change the statement date or balance, show the new figures and call
 `reconciliation_update` only after they say yes in a later turn.
@@ -159,6 +165,11 @@ not load.
 Use this when the user asks to record a statement item that no QuickBooks line matches, other
 than the service charge or interest earned that `reconciliation_begin` takes.
 
+Before you offer to record an item, look for a QuickBooks line of the same signed amount: the
+worksheet's `statement.possible_matches`, or `reconciliation_list_lines` with
+`clear_state: "Active"`. When one exists, name it and ask whether it is the same transaction.
+Record the item only after the user says it is not.
+
 1. Find the payee with `contacts_search`. Read the lines of its past transactions with one
    `transactions_search_lines` call: its `contact_id`, `basis: "Accrual"` and the 12 months
    before the statement ending date. Each row names its account; leave out the rows on bank,
@@ -176,12 +187,45 @@ than the service charge or interest earned that `reconciliation_begin` takes.
 
 ## 6. Finish, cancel, or report
 
-- **Worksheet path, user replies `done`:** call `reconciliation_get` once. Report finished, still in
-  progress with its difference, or no session (cancelled). Do not call finish or cancel from chat.
-  When `lines_status` is `capped` and the difference is not 0.00, look for the
-  missing lines as section 5 says. When it is `failed`, tell the user to select Refresh.
-- **Chat path, difference 0.00:** show the account and statement figures and ask whether to finish.
-  Call `reconciliation_finish` only after yes in a later turn.
+### Check the statement before finishing
+
+When the user shared the statement and the difference is 0.00, check every statement line before
+you ask to finish, on either path. Do not open a worksheet to check, and do not rely on the
+worksheet context: it can predate changes made outside the card, such as a transaction recorded
+from chat.
+
+Call `reconciliation_list_lines` with `clear_state: "Active"` and `date_to` at the statement
+ending date, following `next_cursor` until it is null. Pair each statement line with one line of
+the same signed amount dated within 31 days of it, closest date first, each line used once. When a
+same-amount line is further away (a check can clear weeks after its date), name both and ask
+whether they are the same transaction. Name each statement line with no QuickBooks line, with its
+date, description, and amount from the statement, and each Cleared line that is not on the
+statement.
+
+Say that finishing leaves those statement lines out of QuickBooks, and offer to record the ones
+the user confirms are missing, as section 5 says. When every statement line has a QuickBooks
+line, say so in one sentence.
+
+While the user works in the card, before any finish, its context's `statement.unpaired_rows`,
+`statement.possible_matches`, and `statement.cleared_without_row` answer questions about the
+statement. They are present only when `lines_status` is `complete`. While it is `loading` or
+`failed`, do not call any row missing from the context (for `failed`, ask the user to select
+Refresh).
+
+### Finish or report
+
+- **Worksheet path, user replies `done` or asks you to finish:** call `reconciliation_get` once.
+  Report finished, still in progress with its difference, or no session (cancelled). When the
+  session is still open at 0.00, check the statement from `reconciliation_list_lines` as above,
+  show the account and statement figures, and ask whether to finish it here. Call
+  `reconciliation_finish` without
+  `adjusting_entry` only after yes in a later turn; the card shows the session finished when the
+  user returns to it. When the difference is not 0.00, the user finishes in the card; do not
+  finish or cancel from chat. When `lines_status` is `capped` and the difference is not 0.00,
+  look for the missing lines as section 5 says. When it is `failed`, tell the user to select
+  Refresh.
+- **Chat path, difference 0.00:** check the statement as above, show the account and statement
+  figures, and ask whether to finish. Call `reconciliation_finish` only after yes in a later turn.
 - **Chat path, non-zero difference:** investigate missing or duplicate lines before any adjusting
   entry, and record a missing item only as section 5 says. Show the difference and the default adjusting account from `reconciliation_get`. Call
   `reconciliation_finish` with `adjusting_entry` only after the user says yes to posting that

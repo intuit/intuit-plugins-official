@@ -27,17 +27,16 @@
       ]
     },
     {
-      "name": "quickbooks-labs",
+      "name": "quickbooks",
       "source": "./plugins/quickbooks-labs",
       "description": "QuickBooks bookkeeping for small businesses: bank feeds, receipts, and reports.",
       "homepage": "https://free.app.intuit.com/quickbooks-labs",
       "repository": "https://github.com/intuit/intuit-plugins-official/tree/main/plugins/quickbooks-labs",
-      "version": "4.8.1",
+      "version": "4.61.4",
       "license": "Apache-2.0",
       "tags": [
         "quickbooks",
         "accounting",
-        "quickbooks-labs",
         "mcp"
       ]
     }

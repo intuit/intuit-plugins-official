@@ -1,7 +1,7 @@
 ---
 name: create-reports
-description: Create QuickBooks financial reports and visualizations from QuickBooks Labs as Claude Artifacts (live pages that rerun the report through the QuickBooks Labs connector each time they open, or fixed snapshots), as a table in chat, or as a local file, and optionally schedule Artifact updates. Use whenever the user invokes /create-reports or asks to see, prepare, compare, summarize, chart, keep up to date, or build a dashboard of a P&L, balance sheet, cash flow statement, trial balance, aging, sales, vendor, inventory, transaction, or other QuickBooks report. Clarify missing details and render only values returned by the tool.
-compatibility: Requires the QuickBooks Labs MCP report tools. Claude Artifacts are optional; without them a report appears in chat or as a local file. Live Artifacts also need QuickBooks Labs as a claude.ai connector with artifact connector calls on. Claude Cowork scheduled tasks are optional and are used only when the user requests recurring updates.
+description: Create QuickBooks financial reports and visualizations from the Intuit QuickBooks connector as Claude Artifacts (live pages that rerun the report through the Intuit QuickBooks connector each time they open, or fixed snapshots), as a table in chat, or as a local file, and optionally schedule Artifact updates. Use whenever the user invokes /create-reports or asks to see, prepare, compare, summarize, chart, keep up to date, or build a dashboard of a P&L, balance sheet, cash flow statement, trial balance, aging, sales, vendor, inventory, transaction, or other QuickBooks report. Clarify missing details and render only values returned by the tool.
+compatibility: Requires the Intuit QuickBooks MCP report tools. Claude Artifacts are optional; without them a report appears in chat or as a local file. Live Artifacts also need Intuit QuickBooks as a claude.ai connector with artifact connector calls on. Claude Cowork scheduled tasks are optional and are used only when the user requests recurring updates.
 ---
 
 # Create QuickBooks reports
@@ -19,7 +19,7 @@ report pack when they asked for one report.
   snapshot. Say so in the summary.
 - Ask which report they want when the request does not identify one. Give a short, useful menu
   rather than listing the entire report catalog.
-- Use exact values, labels, dates, basis, and currency returned by QuickBooks Labs. A planned tool
+- Use exact values, labels, dates, basis, and currency returned by Intuit QuickBooks. A planned tool
   call, an empty result, or a failed call is not a generated report.
 - A completed report is an Artifact, a table in chat, or a local file (section 1). Never claim an
   Artifact, link, or file that was not created, and never publish a report the user asked to keep
@@ -30,7 +30,7 @@ report pack when they asked for one report.
   Separate observations supported by the report from hypotheses that would need more evidence.
 - Do not expose unnecessary sensitive details in chat. With an Artifact, keep the full report
   data in it.
-- An Artifact is live only when its page fetches through a declared QuickBooks Labs connector. Never
+- An Artifact is live only when its page fetches through a declared Intuit QuickBooks connector. Never
   call a snapshot live or ask the user to reload one to see whether it refreshes; it will not.
   Never republish a live page with fixed figures.
 
@@ -39,7 +39,7 @@ report pack when they asked for one report.
 - Rerun a failed or summary-only report call at most once. Never wait on a timer or poll.
 - After two failed or empty attempts at the same report, stop and tell the user what came back
   and one next action. Do not work around it with other reports, tools, or connectors.
-- Call only `company_get_context`, the QuickBooks Labs report tools, the Artifact tools, the shell or
+- Call only `company_get_context`, the Intuit QuickBooks report tools, the Artifact tools, the shell or
   file tool that writes the page (section 6), and, on the scheduled-update path, the
   scheduled-task tool. Do not load other skills.
 
@@ -98,7 +98,7 @@ in a later turn, and when Claude cannot create an Artifact. It holds the table a
 
 ### Live or snapshot
 
-A live Artifact reruns its report through the viewer's QuickBooks Labs connector each time it opens;
+A live Artifact reruns its report through the viewer's Intuit QuickBooks connector each time it opens;
 a snapshot keeps this conversation's figures. "Always up to date", "whenever I open it", "live",
 or "dashboard" means live; "snapshot", "board pack", "freeze", or "public link" means snapshot.
 When the user names neither and live is available (section 2), ask, in the same question as any
@@ -106,7 +106,7 @@ other missing details, with live first.
 
 ## 2. Check capabilities
 
-Required QuickBooks Labs capabilities:
+Required Intuit QuickBooks capabilities:
 
 - `company_get_context`
 - `reports_list`
@@ -116,17 +116,17 @@ Host capability, needed only for an Artifact:
 
 - Claude Artifacts
 
-If the report tools are unavailable, tell the user QuickBooks Labs must be connected and offer the
+If the report tools are unavailable, tell the user Intuit QuickBooks must be connected and offer the
 host's connector setup flow. Stop after that handoff. If Claude cannot create an Artifact, do not
 stop: the report goes in chat (section 1).
 
-Live is available only when the Artifact tool lets a page declare QuickBooks Labs as a connector.
-That needs QuickBooks Labs connected to the user's claude.ai account (Settings > Connectors),
+Live is available only when the Artifact tool lets a page declare Intuit QuickBooks as a connector.
+That needs Intuit QuickBooks connected to the user's claude.ai account (Settings > Connectors),
 artifact connector calls on (an org Owner's Enable artifact connectors, Settings > Capabilities),
 and the user's AI-powered artifacts on (Settings > Capabilities). A plugin or `.mcp.json` server
 supplies data only while you build the page. When live is unavailable, build a
 snapshot without asking, and say why in one or two short sentences that name only the missing
-requirement: for example, "QuickBooks Labs is connected only through the plugin, so this is a
+requirement: for example, "Intuit QuickBooks is connected only through the plugin, so this is a
 snapshot. Connecting it under Settings > Connectors would make it live." If you cannot tell which
 is missing, name the connector. When the user asks to make an existing snapshot live, run no
 report: say why, offer a refreshed snapshot or scheduled updates, and wait for their choice.
@@ -230,7 +230,7 @@ Give each report one status:
   exactly as returned, mark the rows, other totals, and basis as not returned, and give rerunning
   the report as the next action. A labeled partial report tells the user what QuickBooks
   returned; never fill the gaps from the summary's row counts or from other reports.
-- **Blocked:** the call failed, or QuickBooks Labs is unavailable. Show the error and
+- **Blocked:** the call failed, or Intuit QuickBooks is unavailable. Show the error and
   give the tool's `next_action` to the user as the next step instead of acting on it. The only
   exception is one immediate rerun of the same call, which counts against the limit above.
 
@@ -389,6 +389,6 @@ End with:
   offered (live, chat, or file)
 - Next action: one concrete option
 
-Do not mark the report generated until QuickBooks Labs returned report data and the Artifact was
+Do not mark the report generated until Intuit QuickBooks returned report data and the Artifact was
 actually created, the table shown, or the file written. Do not mark a scheduled update created
 until Cowork confirms the task.

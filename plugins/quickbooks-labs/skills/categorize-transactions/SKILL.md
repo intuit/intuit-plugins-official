@@ -1,7 +1,7 @@
 ---
 name: categorize-transactions
-description: Categorize QuickBooks pending transactions with QuickBooks Labs. Reads the Pending rows of each connected bank or card account with QuickBooks' suggestions, records a category, split, transfer or match for each row as proposals on a run card, posts them only after the user's yes, and reports what posted. Creates a bank rule when the user wants a category applied to a repeating pattern (always, every time, from now on). Use when the user invokes /categorize-transactions, asks to categorize, sort or post pending transactions, or asks for a rule. For reports, create-reports.
-compatibility: Requires the QuickBooks Labs MCP bank-feed tools, including bank_feed_categorize and bank_feed_review.
+description: Categorize QuickBooks pending transactions with the Intuit QuickBooks connector. Reads the Pending rows of each connected bank or card account with QuickBooks' suggestions, records a category, split, transfer or match for each row as proposals on a run card, posts them only after the user's yes, and reports what posted. Creates a bank rule when the user wants a category applied to a repeating pattern (always, every time, from now on). Use when the user invokes /categorize-transactions, asks to categorize, sort or post pending transactions, or asks for a rule. For reports, create-reports.
+compatibility: Requires the Intuit QuickBooks MCP bank-feed tools, including bank_feed_categorize and bank_feed_review.
 ---
 
 # Categorize transactions
@@ -59,13 +59,14 @@ offer it once, after posting ([Saving a correction](#saving-a-correction)).
   `bank_feed_get_match_candidates`, `bank_feed_categorize`, `bank_feed_review`, `bank_feed_run_read`,
   `bank_feed_undo` (only rows the user names), `bank_feed_sync` (only after the user's yes to an
   offer in section 2), `bank_feed_check_posting_status`, `accounts_search` (only to read the chart
-  in section 4 or to look up an account the user names), and for rules `bank_feed_list_rules`,
-  `bank_feed_create_rule` and `bank_feed_update_rule`.
+  in section 4 or to look up an account the user names), `tax_search` (only to read the tax codes
+  in section 4), and for rules `bank_feed_list_rules`, `bank_feed_create_rule` and
+  `bank_feed_update_rule`.
 - Do not load other skills.
 
 ## 1. Check capabilities
 
-If QuickBooks Labs tools are missing or unauthenticated, call `company_get_context` for its Connect card
+If Intuit QuickBooks tools are missing or unauthenticated, call `company_get_context` for its Connect card
 and wait for its retry. No card possible: point to the host's Connectors settings; stop.
 
 Without `bank_feed_categorize` and `bank_feed_review`: say categorization is unavailable, point to
@@ -89,6 +90,8 @@ Every
 `pending_count` confirmed zero: nothing to categorize; stop, unless the user asked for a rule
 outright: a rule needs no Pending rows, so draft it (Bank rules section) and create it after their yes.
 Missing counts are unknown, not zero.
+On a live bank link, when known `book_balance` and `bank_balance` are equal but Pending rows remain,
+ask whether those rows were already entered before continuing.
 
 For an account on a live bank link (`connection_type` Regular, OAuth or DirectFeed): when the user
 expects rows that are not Pending, or its `last_updated` is more than a day old, offer once to update
@@ -106,7 +109,11 @@ Before proposing anything row by row, for one account:
 
 1. Read its first page of Pending rows (`bank_feed_list_transactions`, `order: "asc"`,
    `limit: 100`) and call `bank_feed_list_rules`.
-2. Group the rows by payee. For each payee with several rows that no rule covers and whose category
+2. Leave transfer/card-payment suggestions, rows whose bank text mentions a transfer, XFER,
+   card payment or PAYMENT THANK YOU, and rows already carrying transfer review notes out of
+   category-rule drafts. Ask which account the money moved to or from when it is unknown; a
+   suggested income/expense category or repeating payee is not enough to resolve these rows.
+   Group the other rows by payee. For each payee with several rows that no rule covers and whose category
    is clear from QuickBooks' suggestion or an existing rule, draft one AutoAdd rule (Bank rules
    section) scoped to this account with `account_ids`. Name the payees whose category you would
    need from the user.
@@ -128,6 +135,14 @@ For one account:
    Sold", "Expense", "Other Expense"], limit: 500 }`, then each `next_cursor`. A chart read that
    fails twice without `permission` or `access_denied` does not stop the run: record the
    `suggested` rows as usual and put the rows that would need a chart category in `left_for_user`.
+   In a company outside the US with sales tax on (`company_get_context`: `country` not US,
+   `features.sales_tax`), QuickBooks refuses a new expense or deposit line with no tax code: read
+   the codes once with `tax_search { kind: "TaxCode" }` and give every `categorize` and split line in
+   `input` a `tax_code_id`: the code QuickBooks suggested for rows like it, else one the user named
+   for that category. On bank money in, also set `tax_applicable_on` on every taxed line:
+   `SALES` for sales, `PURCHASE` for a vendor refund or purchase reversal; take it from QuickBooks'
+   suggestion or the user's stated treatment, never from money direction alone. A split may mix
+   the two. A row whose code or treatment is not clear goes in `left_for_user`.
 2. Record each read's rows before the next read: `bank_feed_categorize { account_id, suggested,
    input, left_for_user }` the first time, which returns `run_id`, then the same with `run_id`. Name
    each row of the read once, in one of the three lists.
@@ -137,6 +152,11 @@ For one account:
    suggestion is QuickBooks' uncategorized default (`generic_default`), a catch-all such as Ask My
    Accountant, or the feed account itself. Rows covered by a user-named account go to step 4
    instead, even when a suggestion fits.
+   If `suggested_matches` or `best_match` accompanies a recommendation other than Match, inspect its
+   match candidates and propose an explicit match in `input` or leave the row for the user.
+   A nearby date alone does not support matching different known payees. Require the same payee or
+   check/document number in that case; otherwise leave it for review. Never re-propose a match the
+   user removed or undid in this run, including through `input`.
 4. `input`: rows you decide yourself, one entry per action, `{ action, txn_ids }`, with every row
    that takes it. A row with no fitting suggestion, including QuickBooks' uncategorized default,
    takes the category its bank text makes clear (`categorize`): the one QuickBooks suggested for
@@ -167,8 +187,12 @@ For one account:
    bills for more than one kind of cost (such as a payroll provider's wages, taxes and fees), a
    refund or reversal of a purchase, a transfer or card payment (such as PAYMENT THANK YOU), a
    customer or payment-processor deposit, several categories that fit equally, or no chart
-   category that fits. A row like these takes a category, or the other account, only when
-   QuickBooks suggested one for rows like it, or the user named one resolved by step 4's lookup.
+   category that fits. For transfer/card-payment bank text, a QuickBooks income/expense suggestion
+   for this row or similar rows is not enough: leave it for the user and ask which account the
+   money moved to or from. Use a known other account only when the suggestion or existing transfer
+   evidence identifies it unambiguously and the account types/direction fit step 4. For the other
+   cases, use a category only when QuickBooks suggested one for rows like it, or the user named
+   one resolved by step 4's lookup.
 6. The reply names each `suggested` row's recorded proposal. Compare each label with what you
    read; a row whose category, split or match differs goes again in `input` with `run_id`.
    Its `not_recorded` lists rows not recorded and why: rows QuickBooks no longer has Pending,
@@ -188,14 +212,24 @@ For one account:
    `bank_feed_get_match_candidates` once with `date_from` and `date_to`. If the payment is still
    absent, put the row in `left_for_user`. The reply also names rows whose other half another feed holds, a likely transfer:
    suggested rows it left for the user, rows you left for the user, and categories you chose.
-   Decide each before the review: record it again in `input` with `run_id` as `transfer` or
-   `card_payment` (a credit card on either side) with that account as `other_account_id`, unless
-   the bank text or the user says it is something else (a named customer's payment, a refund);
-   then leave it for the user and name the other row when you ask. Only one side
+   The structured `review_notes` and the card's row details preserve that evidence. Decide each
+   before the review: one unambiguous pending counterpart takes a proposal in `input` with
+   `run_id` as `transfer` or `card_payment` with that `other_account_id`, after checking the account
+   types/direction against step 4. Several possible counterparts: leave it for the user and ask;
+   never pick the nearest merely because it is first. When an explicit user category conflicts
+   with the evidence, keep their choice, explain the possible transfer, and ask for confirmation
+   before posting it; do not silently replace it. A general yes to posting does not resolve that
+   choice, even after the warning: ask whether this particular row is income/expense or a transfer.
+   If bank text identifies another purpose (a named
+   customer's payment or refund), leave the row and ask rather than assuming a transfer. Only one side
    takes the transfer. When the other half is already posted, record the row as a match with the
    `match_ref` its line gives, never as a new transfer, which would count the money twice; a
    transfer proposed for it is not recorded and its line gives that `match_ref`. Suggested rows the
-   reply proposed as such a match need nothing more.
+   reply proposed as such a match need nothing more. `transfer_check.incomplete_feeds` above zero
+   means some feeds were unread: no counterpart found is not proof of income/expense. Keep
+   transfer-like rows left for the user. Use the evidence already returned; do not scan every
+   feed or repeatedly re-propose categories to complete a check. Listing and direct posting do
+   not perform this scan, so never claim that every row was checked for transfers.
 7. Then `bank_feed_review { run_id }` once, and one line: rows proposed, rows left for the user, rows
    not recorded and why, and that proposals post only after their yes. Ask them to review. Do not
    list groups; the card shows them. `unsupported`: say runs are unavailable here; stop.
@@ -249,6 +283,14 @@ ambiguous: ask which.
 After the yes, call `bank_feed_categorize { account_id, run_id, post: true }` one call at a time until
 `state` is `done`. Follow `state`:
 
+If a category proposal has transfer review evidence, first obtain the user's specific confirmation
+of that category despite the evidence. Only then add `confirmed_transfer_categories` to each
+run-posting call: `{ txn_id, category_id }` for each confirmed category, or
+`{ txn_id, lines: [{ category_id, amount }] }` for a confirmed split in its proposed line order.
+Copy the exact choice the user confirmed; if a proposal's category or split changes, ask about the
+new choice before confirming it. A validation refusal asking for this choice means stop and ask;
+do not retry, infer confirmation from a generic yes, or post the rows by name to bypass review.
+
 - `open`: call again.
 - `show`: proposals the user has not seen. `bank_feed_review { run_id }` and ask about them; post
   again only after their yes.
@@ -269,6 +311,11 @@ A few rows the user names in chat post now, not in a run, with
 - **Categorize, transfer or card payment:** resolve an account the user names by section 4 step 4.
   Show the rows and resolved account, ask, and only on their yes in a later turn post those rows
   with the resolved action. Do not start a run for them or post on the request that supplied the name.
+  Use bank text and transfer evidence already read: if they conflict with the requested category,
+  explain that conflict when asking and obtain confirmation of that specific category. Transfer
+  text with no destination needs an account choice, unless the user explicitly confirms the
+  category after the warning. Do not start a run or scan every other feed just to check a named
+  category; without existing evidence, honor the user's resolved choice after the normal yes.
   Posting now sends exactly the payee given: pass each row's suggested payee (`suggestion.payee.id`)
   as `payee_id` unless the user names another or none, and show it when you ask. The reply names
   rows posted with no payee; tell the user.
@@ -320,6 +367,8 @@ A correction is a category the user changed, from QuickBooks' suggestion or your
 to save it as a rule when all hold:
 
 - Its rows posted and no run is open. An AutoAdd rule created earlier would post rows the run holds.
+- No row has transfer/card-payment bank text or transfer review evidence; do not offer a category
+  rule for those rows even after the user confirms a one-off category.
 - Two or more rows carry that bank text, in the run or the Pending rows read.
 - `bank_feed_list_rules` shows no rule covering it, and you have not offered it in this conversation.
 

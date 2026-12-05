@@ -1,10 +1,10 @@
 ---
 name: onboard
-description: "Connect bank and card accounts to QuickBooks with QuickBooks Labs, then offer one next job: categorize waiting transactions, reconcile an account to its statement, or run a business health report. Use when the user invokes /onboard or asks to set up, get started, sign up for QuickBooks, or onboard QuickBooks Labs or their books. This is the guided setup entry point. Outside setup, categorize-transactions, reconcile, or create-reports handles that one job. When the user is finished, it offers a daily or weekly check that reports connection problems and waiting transactions and changes nothing."
-compatibility: Requires the QuickBooks Labs MCP tools.
+description: "Connect bank and card accounts to QuickBooks with the Intuit QuickBooks connector, then offer one next job: categorize waiting transactions, reconcile an account to its statement, or run a business health report. Use when the user invokes /onboard or asks to set up, get started, sign up for QuickBooks, or onboard Intuit QuickBooks or their books. This is the guided setup entry point. Outside setup, categorize-transactions, reconcile, or create-reports handles that one job. When the user is finished, it offers a daily or weekly check that reports connection problems and waiting transactions and changes nothing."
+compatibility: Requires the Intuit QuickBooks MCP tools.
 ---
 
-# QuickBooks Labs onboarding
+# Intuit QuickBooks onboarding
 
 Take the user from an unknown QuickBooks setup to one connected company and one next job. This
 skill connects a bank or card, then offers the next job. Categorizing, reconciling, and
@@ -17,7 +17,7 @@ action. With accounts, the connection status card already shows balances and Con
 With none, it shows one connect pitch and Connect Securely. Do not repeat that copy while the card
 shows ([Without cards](#without-cards) writes it instead).
 
-- First `/onboard` turn: write the welcome, then run the company check (step 1). Ask the who-are-you question (step 0) only when that check finds no company or several, nobody is signed in (`sign_in_required`), or QuickBooks Labs is not connected.
+- First `/onboard` turn: write the welcome, then run the company check (step 1). Ask the who-are-you question (step 0) only when that check finds no company or several, nobody is signed in (`sign_in_required`), or Intuit QuickBooks is not connected.
 - After a card that ends the turn, write nothing: no sentence that repeats its question or points at it.
 - Later turns: one or two sentences about the accounts or the question, then stop.
 - Tool calls run back to back. Back to back means the chat stays empty between calls. It does not
@@ -54,7 +54,7 @@ followed again, not loaded again.
 
 ## State
 
-Read live: QuickBooks Labs and the bank feeds (`pending_count`, `needs_attention`).
+Read live: Intuit QuickBooks and the bank feeds (`pending_count`, `needs_attention`).
 Keep for this conversation: the who-are-you answer, each hand-back, each report's status, and
 whether the recurring check was offered. A rerun of `/onboard` skips a company or connection-status step whose live check
 succeeds, then offers the next job.
@@ -63,11 +63,11 @@ succeeds, then offers the next job.
 
 Start the first `/onboard` turn with the welcome.
 
-1. QuickBooks Labs MCP connector missing: the who-are-you question in the host's picker, then its Connect card (steps 0 and 1). Only QuickBooks Labs is required. Do not ask the user to connect Intuit QuickBooks.
-2. QuickBooks Labs added but nobody signed in (a company tool returns `sign_in_required`): the signed-out who-are-you card (`quickbooks_labs_get_started`), then sign-up or sign-in ([Signed out](#signed-out)).
+1. Intuit QuickBooks MCP connector missing: the who-are-you question in the host's picker, then its Connect card (steps 0 and 1). Only Intuit QuickBooks is required.
+2. Intuit QuickBooks added but nobody signed in (a company tool returns `sign_in_required`): the signed-out who-are-you card (`quickbooks_labs_get_started`), then sign-up or sign-in ([Signed out](#signed-out)).
 3. No company, or several, for this session: the who-are-you card, then the company card. Onboarding waits. The connection status
   card stays closed until the user picks a company (steps 0 and 1). A company already set skips both.
-4. QuickBooks Labs connected and a company is set: the connection status card, then the next job (step 1).
+4. Intuit QuickBooks connected and a company is set: the connection status card, then the next job (step 1).
 5. Offer the top next job. On yes, run it. After its hand-back, offer again (step 2).
 6. When the user is finished, offer the recurring check (step 3). A finished health report returns
   to step 2 first. It does not skip to this check.
@@ -91,20 +91,20 @@ says a card did not appear. Then "its card does not show" holds for every card b
 On the first `/onboard` turn of a conversation, the first thing the user sees is this welcome.
 Write it before any tool call:
 
-**Welcome to QuickBooks Labs!** Let's get your books set up.
+**Welcome to Intuit QuickBooks!** Let's get your books set up.
 
 The welcome is not written from a tool result. Once per conversation. A rerun or a reply to a card
 gets no welcome.
 
 ## 0. Who are you
 
-Ask "How will you use QuickBooks Labs?" only when the answer changes what happens next:
+Ask "How will you use Intuit QuickBooks?" only when the answer changes what happens next:
 
 - `company_get_context` returned `company_selection_required` or `no_company` (step 1 sends you
   here): use the card.
 - `company_get_context` returned `sign_in_required` (nobody is signed in): use the signed-out
   card, `quickbooks_labs_get_started` ([Signed out](#signed-out)).
-- QuickBooks Labs is not connected: use the host's picker, before its Connect card.
+- Intuit QuickBooks is not connected: use the host's picker, before its Connect card.
 
 Skip it when a company is already set, when this conversation already has the answer, or when a
 message already says which, such as "set up books for my new business". Ask once per conversation.
@@ -123,7 +123,7 @@ message already says which, such as "set up books for my new business". Ask once
    picker, AskUserQuestion, or a list, even when the host says the turn had no visible output,
    unless the user says it did not appear.
    If the host insists on visible text, write only "Pick one on the card above to continue."
-2. **Picker, when QuickBooks Labs is not connected**, when `quickbooks_labs_get_started` is missing or its card does not show,
+2. **Picker, when Intuit QuickBooks is not connected**, when `quickbooks_labs_get_started` is missing or its card does not show,
    or, when signed in, `company_get_connection_status` is missing or returns an authorization error: ask with the host's multiple-choice question tool
    (`AskUserQuestion` in Claude Code), which is not a QuickBooks tool, then end the turn. Use these
    labels and descriptions exactly:
@@ -146,7 +146,7 @@ tile reply, or the picker. Keep it, write no welcome again, and continue in that
 
 - Signed out (`sign_in_required`), after the signed-out card or the picker: follow
   [Signed out](#signed-out) only. Do not call `company_list` before sign-in.
-- After the picker, with QuickBooks Labs not connected: show its Connect card (step 1).
+- After the picker, with Intuit QuickBooks not connected: show its Connect card (step 1).
 - Signed in, **new small business** ("As a new small business.") or **existing business** ("As an
   existing business on QuickBooks."): call `company_list`, then follow the matching case in step 1.
 - Signed in, **accountant** ("As an accountant managing client books."): call `company_list` with
@@ -155,7 +155,7 @@ tile reply, or the picker. Keep it, write no welcome again, and continue in that
 
 ## Signed out
 
-QuickBooks Labs is added, but nobody has signed in: `company_get_context` or another company tool
+Intuit QuickBooks is added, but nobody has signed in: `company_get_context` or another company tool
 returns `sign_in_required`. That is not an error and the connector is not broken; do not say it
 is. Nothing is read or changed until the user signs in. The who-are-you answer picks the way in.
 When this conversation has no answer yet, make one ToolSearch for `quickbooks_labs_get_started` and `onboarding_wait` when either is deferred, then call `quickbooks_labs_get_started` once: it shows the
@@ -195,8 +195,8 @@ Do not call `company_get_connection_status` signed out.
 
 On the first `/onboard` turn, write the welcome, then start here.
 
-Only QuickBooks Labs is required. When QuickBooks Labs is missing, ask step 0's picker first if this conversation has no answer yet; after the answer, show its Connect card and stop. Do not
-search for or suggest Intuit QuickBooks. The only line is "Connect QuickBooks Labs to continue." Add
+Only Intuit QuickBooks is required. When Intuit QuickBooks is missing, ask step 0's picker first if this conversation has no answer yet; after the answer, show its Connect card and stop. The
+only line is "Connect Intuit QuickBooks to continue." Add
 one line to the plugin's `SETUP.md`. The next reply starts at the company check below.
 
 Onboarding does not proceed until this session has a company. A company is set when
@@ -210,13 +210,13 @@ another card. The connection status card must not render on the company picker.
 3. A result with `realm_id`: the company is set. Skip step 0. Continue at the connection status calls. Do not call `company_list`.
 4. `company_selection_required`: when this conversation has no who-are-you answer yet, open step 0's card and end the turn; its reply calls `company_list` (with `client_books: true` for an accountant). Otherwise call `company_list` once to open the picker, then immediately call `company_wait` with that result's `picker_request_id`. Write nothing. Do not call `company_get_connection_status` while the picker is open. On `waiting`, call `company_wait` again immediately with the same `picker_request_id`. On `selected`, the company is set: run the connection status calls and continue onboarding in this same turn. The connection status card renders only after that selection. Only on `card_unavailable` may you show the returned companies and ask once in chat. After the user names one, call `company_select` with that `realm_id`, then run the connection status calls in that same turn. Never pick a company for the user. On `timed_out`, stop.
 5. `no_company`: when this conversation has no who-are-you answer yet, open step 0's card and end the turn; its reply calls `company_list`. Otherwise call `company_list` once. Do not call `company_get_connection_status`. On `setup_required`, say in a sentence or two that no QuickBooks company was found for this Intuit sign-in and that filling in the card creates a free QuickBooks Online company. For a new small business, say only that filling in the card creates their first QuickBooks Online company, free. For an existing business, add that their books may be under a different Intuit sign-in. Leave the profile blank, then immediately call `company_wait` with that result's `picker_request_id`. Write nothing else. On `waiting`, call `company_wait` again immediately with the same `picker_request_id`. On `selected`, the company is set: run the connection status calls and continue onboarding in this same turn. On `card_unavailable`, give the signup link from the fallback details and stop. On `timed_out`, tell the user to finish the setup card and type Continue, then stop. Never invent a business profile. Without `setup_required`, give the card's signup link, or `signup_url` when there is no card, and wait for the user to return after external sign-up.
-6. `sign_in_required`: QuickBooks Labs is added but nobody signed in. Follow [Signed out](#signed-out). Do not call `company_get_connection_status`.
-7. A sign-in or authorization error, or no such tool: the QuickBooks Labs connect card above. Do not call `company_get_connection_status`.
+6. `sign_in_required`: Intuit QuickBooks is added but nobody signed in. Follow [Signed out](#signed-out). Do not call `company_get_connection_status`.
+7. A sign-in or authorization error, or no such tool: the Intuit QuickBooks connect card above. Do not call `company_get_connection_status`.
 
 When a company is set, these calls go back to back. This phase calls no `bank_feed_*` tool.
 
 1. One ToolSearch for `company_get_connection_status`, when it is deferred.
-2. Call `company_get_connection_status` once with `onboarding: true`. It is the final tool call of this turn. A sign-in, authorization, or no such tool uses the QuickBooks Labs connect card. If the result is still `company_selection_required` or `no_company`, the company is not set. Go back to the matching case above. Skip `bank_feed_list_connections`.
+2. Call `company_get_connection_status` once with `onboarding: true`. It is the final tool call of this turn. A sign-in, authorization, or no such tool uses the Intuit QuickBooks connect card. If the result is still `company_selection_required` or `no_company`, the company is not set. Go back to the matching case above. Skip `bank_feed_list_connections`.
 
 Then the turn ends. The last line is the closing line its result names, copied exactly: the top job's yes-or-no question once a bank is connected, or "Connect a bank on the card to continue." when none is. With no bank, that line is the whole reply: no sentence before it saying nothing is connected, because the card says so. `kind: connection_status` with `onboarding` is the onboarding card. `bank_connect_url` is the connect link on that card, not a no-card result.
 
@@ -262,7 +262,7 @@ recovery, and final reconciliation rules. Complete them before the next-step off
 The onboarding card makes the first offer on the connection status turn. Offer here after each
 hand-back. There is no next-steps tool and no skills card. Skip `bank_feed_list_connections` here.
 
-A request outside these jobs gets QuickBooks Labs read tools, then the offer again. "Finished" goes
+A request outside these jobs gets Intuit QuickBooks read tools, then the offer again. "Finished" goes
 to step 3. A finished health report is not finished: it returns here.
 
 ### Next-step offer

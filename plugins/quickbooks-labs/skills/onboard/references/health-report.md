@@ -18,7 +18,7 @@ Otherwise, when the user has not chosen live or snapshot, ask that one question 
 before loading `create-reports` or calling a report tool. Ask even when a live Artifact may be
 unavailable. Live first:
 
-- Live — the page reruns the Profit & Loss and Balance Sheet through QuickBooks Labs each time it opens
+- Live — the page reruns the Profit & Loss and Balance Sheet through the Intuit QuickBooks connector each time it opens
 - Snapshot — keeps this conversation's figures
 
 A reply of live, always up to date, or dashboard chooses live. A reply of snapshot, freeze, or
@@ -38,8 +38,8 @@ one step in onboarding, not a report request, so:
   Artifact, pass those as `ThisFiscalYearToDate` and `Today`, so the page stays current. For a
   snapshot, chat, or file, pass the explicit dates. Omit `basis`, so QuickBooks uses the company's default, and
   show the returned basis.
-- Build one Artifact. Title a snapshot `QuickBooks Labs Financial Snapshot — <company> — <as-of date>`.
-  Title a live Artifact `QuickBooks Labs Financial Report — <company> — fiscal year to date`. Include
+- Build one Artifact. Title a snapshot `Intuit QuickBooks Financial Snapshot — <company> — <as-of date>`.
+  Title a live Artifact `Intuit QuickBooks Financial Report — <company> — fiscal year to date`. Include
   the period and basis, the Profit & Loss, the Balance Sheet, the "What stands out" section, the
   data-quality notes, and the generated-at time. Leave out graphs unless the user asks. When a
   report has no data, build the Artifact anyway and mark that section empty.
