@@ -1,4 +1,4 @@
-<!-- QuickBooks Labs snapshot report template. Build the file from a title element, this template
+<!-- Intuit QuickBooks snapshot report template. Build the file from a title element, this template
      unchanged, the page data JSON, then </script>. The page renders only the appended data. -->
 <style>
 :root{color-scheme:light dark;--bg:#f6f7f6;--surface:#fff;--fg:#17201b;--muted:#5a6a62;--border:#dde4df;--accent:#0e5a3e;--neg:#b3291e;--warn:#7a4f00;--warn-bg:#fff6e0;--ok:#1e7f4d;--s1:#0e7c66;--s2:#3b5bdb;--s3:#d9480f;--s4:#7048e8;--s5:#c2255c;--s6:#5c940d}
@@ -554,7 +554,7 @@ CB.ready(() => {
   const title = data.title || [first && first.report.meta.title, data.company].filter(Boolean).join(' — ') || 'QuickBooks report';
   document.title = title;
   const header = CB.append(CB.el('header', 'page-head'),
-    CB.el('p', 'eyebrow', 'QuickBooks Labs · QuickBooks report'),
+    CB.el('p', 'eyebrow', 'Intuit QuickBooks · QuickBooks report'),
     CB.el('h1', null, title),
     data.company ? CB.el('p', 'company', data.company) : null,
     CB.el('p', 'badge', 'Snapshot: these figures were saved when this page was created. It does not update.'));

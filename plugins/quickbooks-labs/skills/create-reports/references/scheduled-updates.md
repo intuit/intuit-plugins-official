@@ -46,8 +46,8 @@ for the Artifact's kind. In line 4, copy the page's `chart` and `notes` JSON exa
 keeps the graph and notes; leave out observations, which would go stale:
 
 ```text
-<Snapshot: Update the QuickBooks Labs <report title> Artifact <Artifact URL> with fresh QuickBooks
-data.> <Live: Save a dated snapshot of the QuickBooks Labs <report title> report. Never publish to the
+<Snapshot: Update the Intuit QuickBooks <report title> Artifact <Artifact URL> with fresh QuickBooks
+data.> <Live: Save a dated snapshot of the Intuit QuickBooks <report title> report. Never publish to the
 live Artifact <live Artifact URL>; it refreshes itself.>
 
 1. Period: <rule resolved on each run, such as "the previous calendar month before today's
@@ -73,7 +73,7 @@ live Artifact <live Artifact URL>; it refreshes itself.>
    version, not a separate Artifact.> <Live: The title is "<report title> — <company> — <the
    resolved period> (saved <today's date>)". Publish that file as a new Artifact that declares no
    connectors.>
-5. On failure — QuickBooks Labs unavailable, the report call fails, a check fails, the template is
+5. On failure — Intuit QuickBooks unavailable, the report call fails, a check fails, the template is
    missing, or meta.no_data is true:
    <Snapshot: do not publish; leave the last valid version in place.>
    <Live: create no Artifact.>

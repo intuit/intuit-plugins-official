@@ -34,9 +34,9 @@ Each run starts with no memory of this conversation and loads no skills, so the 
 every rule. Fill in this template and keep every numbered line:
 
 ```text
-Check the QuickBooks Labs bank feed for <company> (realm <realm_id>) and post a short summary.
+Check the Intuit QuickBooks bank feed for <company> (realm <realm_id>) and post a short summary.
 
-1. Call bank_feed_list_connections with realm_id "<realm_id>". Make no other QuickBooks Labs calls:
+1. Call bank_feed_list_connections with realm_id "<realm_id>". Make no other Intuit QuickBooks calls:
    this task only reads. Never import, categorize, post, match, exclude, or create anything, and
    do not load skills or run reports.
 2. For each account in the result, report its name and pending_count as the transactions waiting
@@ -45,8 +45,8 @@ Check the QuickBooks Labs bank feed for <company> (realm <realm_id>) and post a 
    bank feed". This is not "up to date".
 4. If every pending_count is 0 and no account needs attention, post "Bank feed is up to date:
    nothing waiting for review." A quiet result is still a summary, not a failure.
-5. If QuickBooks Labs is unavailable or the call fails, retry once. If it still fails, post what failed
-   and "Reconnect QuickBooks Labs" as the next action.
+5. If Intuit QuickBooks is unavailable or the call fails, retry once. If it still fails, post what failed
+   and "Reconnect Intuit QuickBooks" as the next action.
 6. End with one next action: when anything is waiting, "Ask Claude to review your bank feed";
    otherwise none.
 ```
