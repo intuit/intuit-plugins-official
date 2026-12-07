@@ -1,6 +1,6 @@
 {
-  "name": "quickbooks-labs",
-  "version": "4.48.4",
+  "name": "quickbooks",
+  "version": "5.0.0",
   "description": "QuickBooks bookkeeping for small businesses: bank feeds, reconciliation, and reports.",
   "author": {
     "name": "Intuit"
@@ -11,13 +11,13 @@
   "keywords": [
     "quickbooks",
     "accounting",
-    "quickbooks-labs",
+    "intuit-quickbooks",
     "mcp"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "QuickBooks Labs",
+    "displayName": "Intuit QuickBooks",
     "shortDescription": "QuickBooks bookkeeping in chat",
     "longDescription": "QuickBooks bookkeeping for small businesses: bank feeds, reconciliation, and reports.",
     "developerName": "Intuit",
@@ -42,7 +42,7 @@
           "positive": [
             {
               "description": "Connect QuickBooks",
-              "prompt": "Set up QuickBooks Labs and connect my bank accounts.",
+              "prompt": "Set up Intuit QuickBooks and connect my bank accounts.",
               "tools_triggered": "quickbooks_labs_get_started, company_get_connection_status",
               "expected_behavior": "Starts guided onboarding, shows connection status, and offers one next job."
             },
@@ -86,7 +86,7 @@
             }
           ]
         },
-        "demo_recording_url": "https://example.com/quickbooks-labs/demo"
+        "demo_recording_url": "https://youtu.be/jY7dm5uBMS0?si=7svUxRr4AaECNNz9"
       }
     }
   }

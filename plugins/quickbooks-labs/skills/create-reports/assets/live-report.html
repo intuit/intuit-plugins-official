@@ -1,5 +1,5 @@
-<!-- QuickBooks Labs live report template. Build the file from a title element, this template
-     unchanged, the page data JSON, then </script>. The page fetches every figure through QuickBooks Labs. -->
+<!-- Intuit QuickBooks live report template. Build the file from a title element, this template
+     unchanged, the page data JSON, then </script>. The page fetches every figure through the Intuit QuickBooks connector. -->
 <style>
 :root{color-scheme:light dark;--bg:#f6f7f6;--surface:#fff;--fg:#17201b;--muted:#5a6a62;--border:#dde4df;--accent:#0e5a3e;--neg:#b3291e;--warn:#7a4f00;--warn-bg:#fff6e0;--ok:#1e7f4d;--s1:#0e7c66;--s2:#3b5bdb;--s3:#d9480f;--s4:#7048e8;--s5:#c2255c;--s6:#5c940d}
 @media (prefers-color-scheme:dark){:root{--bg:#111513;--surface:#181e1b;--fg:#e7ede9;--muted:#9aa8a0;--border:#2b3631;--accent:#52d19b;--neg:#ff8178;--warn:#ffcc66;--warn-bg:#33290f;--ok:#52d19b;--s1:#4fd1b4;--s2:#8ea5ff;--s3:#ff9b6b;--s4:#b197fc;--s5:#f783ac;--s6:#a9e34b}}
@@ -551,19 +551,19 @@ function describeError(error, company) {
     case 'not_granted':
     case 'capability_disabled':
     case 'capability_removed':
-      return { code, title: 'This view cannot call connectors', lines: ['Live pages need QuickBooks Labs under Settings > Connectors and artifact connectors turned on in Settings > Capabilities.'] };
+      return { code, title: 'This view cannot call connectors', lines: ['Live pages need Intuit QuickBooks under Settings > Connectors and artifact connectors turned on in Settings > Capabilities.'] };
     case 'server_not_connected':
     case 'needs_reauth':
-      return { code, title: 'QuickBooks Labs is not connected for this viewer', lines: ['Add or reconnect QuickBooks Labs under Settings > Connectors, then reload this page.'] };
+      return { code, title: 'Intuit QuickBooks is not connected for this viewer', lines: ['Add or reconnect Intuit QuickBooks under Settings > Connectors, then reload this page.'] };
     case 'selection_required':
-      return { code, title: 'More than one QuickBooks Labs connector is available', lines: ['Choose one in the prompt, then reload this page.'] };
+      return { code, title: 'More than one Intuit QuickBooks connector is available', lines: ['Choose one in the prompt, then reload this page.'] };
     case 'not_in_manifest':
-      return { code, title: 'QuickBooks Labs is turned off for this page', lines: ['Allow QuickBooks Labs for this page, then reload. If it is already allowed, the page called a tool it did not declare, which is a page bug.'] };
+      return { code, title: 'Intuit QuickBooks is turned off for this page', lines: ['Allow Intuit QuickBooks for this page, then reload. If it is already allowed, the page called a tool it did not declare, which is a page bug.'] };
     case 'blocked_by_policy':
     case 'approval_required':
       return { code, title: "Your organization's policy blocks this report", lines: [e.message] };
     case 'realm_mismatch':
-      return { code, title: `This page is for ${name}`, lines: [`QuickBooks Labs answered for a different company. This page shows only ${name}'s books and never switches to your default company.`] };
+      return { code, title: `This page is for ${name}`, lines: [`Intuit QuickBooks answered for a different company. This page shows only ${name}'s books and never switches to your default company.`] };
     case 'tool_error': {
       const inner = CB.isObj(e.result) && CB.isObj(e.result.structuredContent) && CB.isObj(e.result.structuredContent.error)
         ? e.result.structuredContent.error
@@ -573,13 +573,13 @@ function describeError(error, company) {
         return {
           code: `tool_error / ${innerCode}`,
           clear: true,
-          title: `Your QuickBooks Labs connection does not include ${name}`,
+          title: `Your Intuit QuickBooks connection does not include ${name}`,
           lines: [`This page reads only ${name}'s books and never falls back to your default company. Ask for access to ${name}, then reload.`],
         };
       }
       return {
         code: `tool_error / ${innerCode}`,
-        title: 'QuickBooks Labs could not run this report',
+        title: 'Intuit QuickBooks could not run this report',
         lines: [inner.message || e.message, inner.next_action ? `Next step: ${inner.next_action}` : ''],
       };
     }
@@ -593,7 +593,7 @@ function describeError(error, company) {
       };
     }
     default:
-      return { code, title: 'QuickBooks Labs did not return this report', lines: [e.message, 'Use Refresh to try again.'] };
+      return { code, title: 'Intuit QuickBooks did not return this report', lines: [e.message, 'Use Refresh to try again.'] };
   }
 }
 
@@ -615,7 +615,7 @@ function checkChart(chart, where) {
 
 function checkConfig(cfg) {
   if (!CB.isObj(cfg)) return 'the configuration is not an object';
-  if (typeof cfg.server !== 'string' || !cfg.server) return '"server" must name the QuickBooks Labs connector';
+  if (typeof cfg.server !== 'string' || !cfg.server) return '"server" must name the Intuit QuickBooks connector';
   if (typeof cfg.realm_id !== 'string' || !cfg.realm_id) return '"realm_id" must be the pinned company id';
   if (!Array.isArray(cfg.sections) || cfg.sections.length === 0) return '"sections" must list at least one report';
   if (FIGURE_KEYS.some((k) => k in cfg)) return 'a live page must not embed report figures';
@@ -683,10 +683,10 @@ async function boot() {
   refresh.disabled = true;
   const header = CB.append(CB.el('header', 'page-head'),
     CB.append(CB.el('div', 'head-row'),
-      CB.append(CB.el('div'), CB.el('p', 'eyebrow', 'QuickBooks Labs · Live QuickBooks report'), CB.el('h1', null, title), companyEl),
+      CB.append(CB.el('div'), CB.el('p', 'eyebrow', 'Intuit QuickBooks · Live QuickBooks report'), CB.el('h1', null, title), companyEl),
       refresh),
     fetchedEl,
-    CB.el('p', 'badge', 'Live: this page reruns the report through your own QuickBooks Labs connection each time it opens. It holds no saved figures.'));
+    CB.el('p', 'badge', 'Live: this page reruns the report through your own Intuit QuickBooks connection each time it opens. It holds no saved figures.'));
   const sections = cfg.sections.map((sc, index) => ({
     sc, index, body: CB.el('div', 'section-body'), key: null, unsub: null, rendered: null, retried: false,
   }));
@@ -706,7 +706,7 @@ async function boot() {
   const showError = (s, error) => {
     if (CB.isObj(error) && error.retryable === true && !s.retried && mcp) {
       s.retried = true;
-      s.body.replaceChildren(headed(s, CB.state('loading', 'QuickBooks Labs is not ready yet; retrying once…', [], error.code)), ...(s.rendered ? [s.rendered] : []));
+      s.body.replaceChildren(headed(s, CB.state('loading', 'Intuit QuickBooks is not ready yet; retrying once…', [], error.code)), ...(s.rendered ? [s.rendered] : []));
       if (!retryPending) {
         retryPending = true;
         const after = Number(error.retryAfterMs);
