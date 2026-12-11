@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "idp": {
+      "serverUrl": "https://ai-inc-developer.intuit.com/v1/mcp"
+    }
+  }
+}

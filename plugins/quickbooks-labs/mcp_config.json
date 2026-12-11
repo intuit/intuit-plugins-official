@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "qb": {
+      "serverUrl": "https://mcp.quickbooks.intuit.com/mcp/smb",
+      "oauth": {
+        "clientId": "ABJXJNENHe33StfTNx47ve5k9tzrDezIK7MAMaGWsfy2wBgeE5"
+      },
+      "headers": {
+        "X-QuickBooks-Labs-Version": "5.0.0"
+      }
+    }
+  }
+}

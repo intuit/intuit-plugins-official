@@ -5,7 +5,7 @@
 
 ## Intuit Plugin Marketplace
 
-The Intuit Plugin Marketplace is Intuit's official catalog of agent plugins. They give AI agents the skills and tools to work with Intuit products and services. Plugins currently support **Claude Code** and **Codex**.
+The Intuit Plugin Marketplace is Intuit's official catalog of agent plugins. They give AI agents the skills and tools to work with Intuit products and services. Plugins currently support **Claude Code**, **Codex**, and **Antigravity**.
 
 Instead of pasting long Intuit product guidance into prompts, these plugins package it as reusable, versioned capabilities that your agent invokes when relevant. This makes agent behavior more predictable, keeps context small, and helps teams get consistent results. A single agent plugin can include:
 
@@ -79,9 +79,26 @@ To install a plugin in Codex:
 3. Restart Codex.
 4. Open the plugin directory, choose the **Intuit Official Marketplace**, and install the plugin you want.
 
+### Antigravity
+
+Antigravity discovers per-plugin manifests under `plugins/*/.antigravity-plugin/plugin.json` and MCP server configurations in `plugins/*/mcp_config.json`.
+
+To install a plugin using the Antigravity CLI (`agy`):
+
+```bash
+agy plugin install https://github.com/intuit/intuit-plugins-official/tree/main/plugins/intuit-developer
+agy plugin install https://github.com/intuit/intuit-plugins-official/tree/main/plugins/quickbooks-labs
+```
+
+#### Verify the installation
+
+```bash
+agy plugin list
+```
+
 ## Requirements
 
-- [Claude Code](https://code.claude.com/docs/en/plugins) with plugin support, or [Codex](https://developers.openai.com/codex/plugins/build)
+- [Claude Code](https://code.claude.com/docs/en/plugins) with plugin support, [Codex](https://developers.openai.com/codex/plugins/build), or [Antigravity](https://antigravity.google)
 - An Intuit account
 - A browser on the same machine for the OAuth sign-in
 

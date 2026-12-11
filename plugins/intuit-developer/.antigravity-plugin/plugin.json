@@ -1,0 +1,26 @@
+{
+  "name": "intuit-developer",
+  "displayName": "Intuit Developer",
+  "version": "1.6.2",
+  "description": "Build QuickBooks integrations with the Intuit Developer Platform: workspace and app setup, sandbox management, browser OAuth, and verified QuickBooks API calls.",
+  "author": {
+    "name": "Intuit"
+  },
+  "license": "Apache-2.0",
+  "logo": "assets/icon.png",
+  "homepage": "https://developer.intuit.com/",
+  "repository": "https://github.com/intuit/intuit-plugins-official/tree/main/plugins/intuit-developer",
+  "keywords": [
+    "intuit-developer-platform",
+    "developer-tools",
+    "quickbooks",
+    "oauth",
+    "developer-portal",
+    "sandbox"
+  ],
+  "suggestedPrompts": [
+    "Help me build a QuickBooks app.",
+    "Connect me to Intuit Developer Platform.",
+    "What QuickBooks API do I use to list invoices?"
+  ]
+}

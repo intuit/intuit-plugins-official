@@ -1,0 +1,33 @@
+{
+  "name": "quickbooks",
+  "displayName": "Intuit QuickBooks",
+  "version": "5.0.0",
+  "description": "QuickBooks bookkeeping for small businesses: bank feeds, reconciliation, and reports.",
+  "author": {
+    "name": "Intuit"
+  },
+  "license": "Apache-2.0",
+  "logo": "assets/logo.png",
+  "homepage": "https://free.app.intuit.com/quickbooks-labs",
+  "repository": "https://github.com/intuit/intuit-plugins-official/tree/main/plugins/quickbooks-labs",
+  "keywords": [
+    "quickbooks",
+    "accounting",
+    "quickbooks-labs",
+    "mcp",
+    "business",
+    "finance",
+    "reports",
+    "payroll",
+    "invoicing",
+    "lending",
+    "profit and loss",
+    "balance sheet",
+    "cash flow"
+  ],
+  "suggestedPrompts": [
+    "Set up Intuit QuickBooks and connect my bank accounts.",
+    "Categorize my pending bank transactions.",
+    "Show me a profit and loss report for last quarter."
+  ]
+}
